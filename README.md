@@ -1,23 +1,26 @@
-# Image Grid Layout
+# Pricing Cards
 
-A responsive image grid layout built with HTML and CSS to practice CSS Grid fundamentals, responsive design, and alignment/spacing techniques.
+A row of three pricing cards built with only HTML and CSS to practice combining the box model, Flexbox, typography hierarchy, and interaction states into a reusable UI component.
 
 ## Project URL
 
-This project is a solution to the [Image Grid Layout](https://roadmap.sh/projects/image-grid) challenge on roadmap.sh.
+This project is a solution to the [Pricing Cards](https://roadmap.sh/projects/pricing-cards) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/image-grid
+- Project Page: https://roadmap.sh/projects/pricing-cards
 
 ## Features
 
-- **CSS Grid Structure:** Uses grid containers, rows, columns, and explicit item placement to arrange six images in a clean grid pattern.
-- **Responsive Design:** Adapts the number of columns and image layout across different viewport widths and screen sizes.
-- **Alignment & Spacing:** Manages gaps and alignment between grid items for a balanced visual layout without JavaScript.
+- **Three-Card Layout:** Displays three subscription tiers side by side using a shared base style, with the middle card highlighted as the recommended plan (slightly larger and visually emphasized).
+- **Card Structure:** Each card includes a plan name, price, short tagline, list of included features, and a call-to-action button.
+- **Equal Heights:** Uses Flexbox so all three cards stay the same height even with different feature list lengths, keeping the buttons aligned at the bottom.
+- **Hover & Focus States:** Provides clear button hover and focus feedback using background changes or subtle shadows rather than relying on color alone.
+- **Clean Box Model Spacing:** Applies `padding` for inner spacing and `gap` on the row container to space sibling cards consistently.
+- **Typography Hierarchy:** Makes the price the most prominent element, with the plan name and feature list clearly positioned below it.
 
 ## Project Structure
 
 ```text
-image-grid/
+pricing-cards/
 ├── index.html
 ├── style.css
 └── README.md
