@@ -1,23 +1,23 @@
-# Testimonial Cards
+# Image Grid Layout
 
-A collection of testimonial card components built with HTML and CSS to practice different CSS layout, Flexbox, and positioning techniques.
+A responsive image grid layout built with HTML and CSS to practice CSS Grid fundamentals, responsive design, and alignment/spacing techniques.
 
 ## Project URL
 
-This project is a solution to the [Testimonial Cards](https://roadmap.sh/projects/testimonial-cards) challenge on roadmap.sh.
+This project is a solution to the [Image Grid Layout](https://roadmap.sh/projects/image-grid) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/testimonial-cards
+- Project Page: https://roadmap.sh/projects/image-grid
 
 ## Features
 
-- **Multiple Card Designs:** Showcases customer quotes and user statements in different layouts to build credibility and trust.
-- **CSS Layout & Positioning:** Practices Flexbox, positioning, and card-based layout techniques without JavaScript.
-- **HTML & CSS Structure:** Built with clean HTML markup and custom CSS styling.
+- **CSS Grid Structure:** Uses grid containers, rows, columns, and explicit item placement to arrange six images in a clean grid pattern.
+- **Responsive Design:** Adapts the number of columns and image layout across different viewport widths and screen sizes.
+- **Alignment & Spacing:** Manages gaps and alignment between grid items for a balanced visual layout without JavaScript.
 
 ## Project Structure
 
 ```text
-testimonial-cards/
+image-grid/
 ├── index.html
 ├── style.css
 └── README.md
