@@ -1,26 +1,25 @@
-# Pricing Cards
+# Theme Switcher with CSS Variables
 
-A row of three pricing cards built with only HTML and CSS to practice combining the box model, Flexbox, typography hierarchy, and interaction states into a reusable UI component.
+A pure HTML and CSS theme switcher that changes a preview card's appearance using CSS custom properties (design tokens) and state selectors — with no JavaScript.
 
 ## Project URL
 
-This project is a solution to the [Pricing Cards](https://roadmap.sh/projects/pricing-cards) challenge on roadmap.sh.
+This project is a solution to the [Theme Switcher with CSS Variables](https://roadmap.sh/projects/theme-switcher) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/pricing-cards
+- Project Page: https://roadmap.sh/projects/theme-switcher
 
 ## Features
 
-- **Three-Card Layout:** Displays three subscription tiers side by side using a shared base style, with the middle card highlighted as the recommended plan (slightly larger and visually emphasized).
-- **Card Structure:** Each card includes a plan name, price, short tagline, list of included features, and a call-to-action button.
-- **Equal Heights:** Uses Flexbox so all three cards stay the same height even with different feature list lengths, keeping the buttons aligned at the bottom.
-- **Hover & Focus States:** Provides clear button hover and focus feedback using background changes or subtle shadows rather than relying on color alone.
-- **Clean Box Model Spacing:** Applies `padding` for inner spacing and `gap` on the row container to space sibling cards consistently.
-- **Typography Hierarchy:** Makes the price the most prominent element, with the plan name and feature list clearly positioned below it.
+- **Design Token Layer:** Defines reusable CSS variables (such as `--color-bg`, `--color-surface`, `--color-text`, `--color-accent`, and `--radius-md`) at `:root`, avoiding hardcoded colors outside the token layer.
+- **Multiple Theme Variants:** Overrides the exact same set of token names for at least three themes (light, dark, and one custom theme) so no token is left undefined when switching.
+- **Pure CSS Switching (No JavaScript):** Uses three radio inputs paired with labels and CSS state selectors (`:has()` or the general sibling combinator) to switch themes dynamically.
+- **Single Preview Card Markup:** Changes the look of one shared preview card (heading, short paragraph, and button) without duplicating the card HTML for each theme.
+- **Accessible Controls:** Keeps the theme switcher controls visible and keyboard accessible.
 
 ## Project Structure
 
 ```text
-pricing-cards/
+theme-switcher/
 ├── index.html
 ├── style.css
 └── README.md
