@@ -1,31 +1,25 @@
-# Contact Form
+# Photo Showcase
 
-A single-page, HTML-only contact form built with real labels, grouped controls, and native browser validation — without CSS styling or JavaScript.
+A single-page, HTML-only photo showcase built to practice handling images, captions, decorative image accessibility, and embedded video in HTML without CSS styling.
 
 ## Project URL
 
-This project is a solution to the [Contact Form](https://roadmap.sh/projects/contact-form) challenge on roadmap.sh.
+This project is a solution to the [Photo Showcase](https://roadmap.sh/projects/photo-showcase) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/contact-form
+- Project Page: https://roadmap.sh/projects/photo-showcase
 
 ## Features
 
-- **Form Structure:** Uses a `<form>` element configured with a placeholder `action` URL and `method="post"`.
-- **Accessible Labels:** Every form control is paired with a real `<label>` using matching `for` and `id` attributes.
-- **Complete Form Fields:**
-  - Full name (`type="text"`, `required`)
-  - Email (`type="email"`, `required`)
-  - Subject dropdown with at least three options
-  - Message textarea (`required`, with `minlength`)
-  - "How did you hear about us?" radio button group inside a `<fieldset>` with a `<legend>`
-  - Optional newsletter checkbox
-- **Native Validation:** Uses HTML validation attributes (`required`, `minlength`, `type="email"`) as a client-side UX layer.
-- **Clear Submission Control:** Includes a submit `<button type="submit">` with descriptive text.
+- **Semantic Page Structure:** Uses `<header>`, `<main>`, and `<footer>` to organize page regions.
+- **Accessible Image Gallery:** Displays at least six `<img>` elements inside `<main>`, each with `src`, descriptive `alt` text, and explicit `width` and `height` attributes to reserve layout space and prevent layout shifts.
+- **Figures & Captions:** Wraps three or more images in `<figure>` with `<figcaption>` to provide visible context alongside screen-reader `alt` text.
+- **Decorative Image Handling:** Includes one decorative image with `alt=""` so screen readers skip it.
+- **Embedded Video:** Features an embedded `<video>` element with `controls`, a `poster` image, and fallback text between the opening and closing tags.
 - **Head Metadata:** Properly configured `<title>`, `<meta charset="UTF-8">`, and `<meta name="viewport">`.
 
 ## Project Structure
 
 ```text
-contact-form/
+photo-showcase/
 ├── index.html
 └── README.md
