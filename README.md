@@ -1,25 +1,31 @@
-# Blog Post Page
+# Contact Form
 
-A single-page, HTML-only blog post built to practice semantic HTML structure, accessible long-form text elements, descriptive links, and proper figure markup without CSS styling.
+A single-page, HTML-only contact form built with real labels, grouped controls, and native browser validation — without CSS styling or JavaScript.
 
 ## Project URL
 
-This project is a solution to the [Blog Post Page](https://roadmap.sh/projects/blog-post-page) challenge on roadmap.sh.
+This project is a solution to the [Contact Form](https://roadmap.sh/projects/contact-form) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/blog-post-page
+- Project Page: https://roadmap.sh/projects/contact-form
 
 ## Features
 
-- **Semantic Page Regions:** Uses `<header>` for the site name and navigation, `<main>` containing a single `<article>` for the post, and `<footer>` for closing content such as copyright.
-- **Proper Heading Hierarchy:** One `<h1>` for the post title, with `<h2>` and `<h3>` used sequentially for subsections without skipping levels.
-- **Semantic Text Content:** Properly structures lists, quotes, code elements, and meaningful emphasis (`<em>` for stress and `<strong>` for importance).
-- **Accessible Links:** Descriptive link text on every link (avoiding generic phrases like "click here" or "read more").
-- **Figure & Image Accessibility:** Includes an article image wrapped in `<figure>` with a `<figcaption>` and descriptive `alt` text.
-- **Head Metadata:** Properly configured `<title>`, `<meta charset="UTF-8">`, `<meta name="viewport">`, and a `<meta name="description">` summarizing the post.
+- **Form Structure:** Uses a `<form>` element configured with a placeholder `action` URL and `method="post"`.
+- **Accessible Labels:** Every form control is paired with a real `<label>` using matching `for` and `id` attributes.
+- **Complete Form Fields:**
+  - Full name (`type="text"`, `required`)
+  - Email (`type="email"`, `required`)
+  - Subject dropdown with at least three options
+  - Message textarea (`required`, with `minlength`)
+  - "How did you hear about us?" radio button group inside a `<fieldset>` with a `<legend>`
+  - Optional newsletter checkbox
+- **Native Validation:** Uses HTML validation attributes (`required`, `minlength`, `type="email"`) as a client-side UX layer.
+- **Clear Submission Control:** Includes a submit `<button type="submit">` with descriptive text.
+- **Head Metadata:** Properly configured `<title>`, `<meta charset="UTF-8">`, and `<meta name="viewport">`.
 
 ## Project Structure
 
 ```text
-blog-post-page/
+contact-form/
 ├── index.html
 └── README.md
