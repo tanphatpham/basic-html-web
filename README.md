@@ -1,23 +1,24 @@
-# String Formatter
+# Price Calculator
 
-A small JavaScript string cleanup and formatting utility that normalizes names with inconsistent spacing and casing by composing reusable helper functions.
+A small JavaScript utility that calculates discount, tax, and final price for a product using reusable helper functions. The discount is applied first, and tax is calculated on the discounted price.
 
 ## Project URL
 
-This project is a solution to the [String Formatter](https://roadmap.sh/projects/js-string-formatter) challenge on roadmap.sh.
+This project is a solution to the [Price Calculator](https://roadmap.sh/projects/js-price-calculator) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-string-formatter
+- Project Page: https://roadmap.sh/projects/js-price-calculator
 
 ## Features
 
-- **`cleanText(text)`:** Removes leading and trailing spaces from a string.
-- **`capitalize(text)`:** Uppercases the first character and lowercases the rest of the string.
-- **`formatDisplayName(firstName, lastName)`:** Reuses the smaller helper functions to clean and capitalize both names and return the full display name.
-- **Reusable Helpers:** Keeps string cleanup and formatting modular instead of repeating logic.
+- **`calculateDiscount(price, discountPercent)`:** Returns the discount amount based on the original price and discount percentage.
+- **`calculateTax(priceAfterDiscount, taxPercent)`:** Returns the tax amount calculated on the discounted price.
+- **`calculateFinalPrice(price, discountPercent, taxPercent)`:** Subtracts the discount, adds the tax, and returns the final price.
+- **`createPriceSummary(price, discountPercent, taxPercent)`:** Returns an object containing `price`, `discount`, `tax`, and `finalPrice`.
+- **Dynamic Calculations:** Works for any valid prices and percentages without hardcoded example values.
 
 ## Sample Checks
 
 ```js
-console.log(formatDisplayName(' ava', 'STONE '));
-console.log(formatDisplayName('nOAh', ' kim'));
-console.log(formatDisplayName(' mINA ', 'pATEL'));
+console.log(createPriceSummary(100, 20, 10));
+console.log(createPriceSummary(200, 25, 5));
+console.log(createPriceSummary(50, 0, 10));
