@@ -1,32 +1,24 @@
-# Cart Total Calculator
+# Grade Report Generator
 
-A small JavaScript utility that summarizes shopping cart totals from arrays of item objects, calculating subtotal, discount, tax, and final total using reusable helper functions.
+A small JavaScript utility that turns numeric scores into structured grade report objects using reusable helper functions for grading, pass/fail evaluation, and feedback messages.
 
 ## Project URL
 
-This project is a solution to the [Cart Total Calculator](https://roadmap.sh/projects/js-cart-total-calculator) challenge on roadmap.sh.
+This project is a solution to the [Grade Report Generator](https://roadmap.sh/projects/js-grade-report-generator) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-cart-total-calculator
+- Project Page: https://roadmap.sh/projects/js-grade-report-generator
 
 ## Features
 
-- **`calculateSubtotal(items)`:** Sums `price * quantity` for every item in the cart array.
-- **`calculateDiscount(subtotal, discountPercent)`:** Returns the discount amount based on the subtotal and discount percentage.
-- **`calculateTax(amountAfterDiscount, taxPercent)`:** Returns the tax amount calculated after the discount is applied.
-- **`createCartSummary(items, discountPercent, taxPercent)`:** Returns an object containing `subtotal`, `discount`, `tax`, and `total`.
-- **Dynamic Summary:** Works with any array of cart item objects containing `price` and `quantity`.
+- **`getLetterGrade(score)`:** Returns `"A"`, `"B"`, `"C"`, `"D"`, or `"F"` based on the numeric score.
+- **`hasPassed(score)`:** Returns `true` when the score is `60` or higher.
+- **`getFeedback(grade)`:** Returns a short feedback message corresponding to the letter grade.
+- **`createGradeReport(name, score)`:** Combines the helper functions to return a single object containing `name`, `score`, `grade`, `passed`, and `feedback`.
 
 ## Sample Checks
 
 ```js
-const cartItems = [
-  { name: 'Notebook', price: 10, quantity: 2 },
-  { name: 'Pen', price: 2, quantity: 5 },
-  { name: 'Bag', price: 30, quantity: 1 },
-];
-
-console.log(createCartSummary(cartItems, 10, 5));
-console.log(calculateSubtotal(cartItems));
-
-const singleItemCart = [{ name: 'Mouse', price: 25, quantity: 2 }];
-console.log(createCartSummary(singleItemCart, 0, 10));
+console.log(createGradeReport('Ava', 92));
+console.log(createGradeReport('Noah', 48));
+console.log(createGradeReport('Mina', 75));
+console.log(createGradeReport('Sam', 60));
