@@ -1,31 +1,35 @@
-# Expense Summary
+# Product Search and Filter
 
-A small JavaScript utility that calculates spending totals and finds the largest expense from arrays of expense objects by composing reusable helper functions.
+A small JavaScript utility module providing search and filter helper functions for a product list, practicing array methods (`filter`, `find`) and case-insensitive string matching without mutating the original array.
 
 ## Project URL
 
-This project is a solution to the [Expense Summary](https://roadmap.sh/projects/js-expense-summary) challenge on roadmap.sh.
+This project is a solution to the [Product Search and Filter](https://roadmap.sh/projects/js-product-search-and-filter) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-expense-summary
+- Project Page: https://roadmap.sh/projects/js-product-search-and-filter
 
 ## Features
 
-- **`calculateTotal(expenses)`:** Returns the total amount spent across all expenses.
-- **`calculateCategoryTotal(expenses, category)`:** Returns the total amount spent for a specific category.
-- **`findLargestExpense(expenses)`:** Returns the full expense object with the largest `amount`.
-- **`createExpenseSummary(expenses)`:** Reuses the smaller helper functions to return an object containing `total`, `foodTotal`, `transportTotal`, and `largestExpense`.
+- **`filterByCategory(products, category)`:** Returns products in the matching category.
+- **`filterByMaxPrice(products, maxPrice)`:** Returns products priced at or below `maxPrice`.
+- **`getInStockProducts(products)`:** Returns products where `inStock` is `true`.
+- **`findProductById(products, productId)`:** Returns the single matching product object, or `undefined` if not found.
+- **`searchProducts(products, searchText)`:** Returns products whose `name` includes `searchText` (case-insensitive).
+- **Immutability:** Leaves the original `products` array unchanged.
 
 ## Sample Checks
 
 ```js
-const expenses = [
-  { id: 1, category: 'food', amount: 24 },
-  { id: 2, category: 'transport', amount: 15 },
-  { id: 3, category: 'food', amount: 18 },
-  { id: 4, category: 'books', amount: 40 },
+const products = [
+  { id: 1, name: 'Notebook', category: 'stationery', price: 10, inStock: true },
+  { id: 2, name: 'Desk Lamp', category: 'home', price: 35, inStock: false },
+  { id: 3, name: 'Pen Set', category: 'stationery', price: 6, inStock: true },
+  { id: 4, name: 'Water Bottle', category: 'fitness', price: 18, inStock: true },
 ];
 
-console.log(createExpenseSummary(expenses));
-console.log(calculateCategoryTotal(expenses, 'food'));
-console.log(calculateCategoryTotal(expenses, 'health'));
-console.log(findLargestExpense(expenses));
+console.log(filterByCategory(products, 'stationery').map((product) => product.name));
+console.log(filterByMaxPrice(products, 20).map((product) => product.name));
+console.log(findProductById(products, 3));
+console.log(searchProducts(products, 'pen').map((product) => product.name));
+console.log(getInStockProducts(products).map((product) => product.name));
+console.log(findProductById(products, 99));
