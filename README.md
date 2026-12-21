@@ -1,24 +1,32 @@
-# Price Calculator
+# Cart Total Calculator
 
-A small JavaScript utility that calculates discount, tax, and final price for a product using reusable helper functions. The discount is applied first, and tax is calculated on the discounted price.
+A small JavaScript utility that summarizes shopping cart totals from arrays of item objects, calculating subtotal, discount, tax, and final total using reusable helper functions.
 
 ## Project URL
 
-This project is a solution to the [Price Calculator](https://roadmap.sh/projects/js-price-calculator) challenge on roadmap.sh.
+This project is a solution to the [Cart Total Calculator](https://roadmap.sh/projects/js-cart-total-calculator) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-price-calculator
+- Project Page: https://roadmap.sh/projects/js-cart-total-calculator
 
 ## Features
 
-- **`calculateDiscount(price, discountPercent)`:** Returns the discount amount based on the original price and discount percentage.
-- **`calculateTax(priceAfterDiscount, taxPercent)`:** Returns the tax amount calculated on the discounted price.
-- **`calculateFinalPrice(price, discountPercent, taxPercent)`:** Subtracts the discount, adds the tax, and returns the final price.
-- **`createPriceSummary(price, discountPercent, taxPercent)`:** Returns an object containing `price`, `discount`, `tax`, and `finalPrice`.
-- **Dynamic Calculations:** Works for any valid prices and percentages without hardcoded example values.
+- **`calculateSubtotal(items)`:** Sums `price * quantity` for every item in the cart array.
+- **`calculateDiscount(subtotal, discountPercent)`:** Returns the discount amount based on the subtotal and discount percentage.
+- **`calculateTax(amountAfterDiscount, taxPercent)`:** Returns the tax amount calculated after the discount is applied.
+- **`createCartSummary(items, discountPercent, taxPercent)`:** Returns an object containing `subtotal`, `discount`, `tax`, and `total`.
+- **Dynamic Summary:** Works with any array of cart item objects containing `price` and `quantity`.
 
 ## Sample Checks
 
 ```js
-console.log(createPriceSummary(100, 20, 10));
-console.log(createPriceSummary(200, 25, 5));
-console.log(createPriceSummary(50, 0, 10));
+const cartItems = [
+  { name: 'Notebook', price: 10, quantity: 2 },
+  { name: 'Pen', price: 2, quantity: 5 },
+  { name: 'Bag', price: 30, quantity: 1 },
+];
+
+console.log(createCartSummary(cartItems, 10, 5));
+console.log(calculateSubtotal(cartItems));
+
+const singleItemCart = [{ name: 'Mouse', price: 25, quantity: 2 }];
+console.log(createCartSummary(singleItemCart, 0, 10));
