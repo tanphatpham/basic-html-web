@@ -1,25 +1,23 @@
-# Number Checker
+# String Formatter
 
-A small JavaScript utility that uses reusable boolean helper functions to inspect a number and return a structured summary object describing its properties.
+A small JavaScript string cleanup and formatting utility that normalizes names with inconsistent spacing and casing by composing reusable helper functions.
 
 ## Project URL
 
-This project is a solution to the [Number Checker](https://roadmap.sh/projects/js-number-checker) challenge on roadmap.sh.
+This project is a solution to the [String Formatter](https://roadmap.sh/projects/js-string-formatter) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-number-checker
+- Project Page: https://roadmap.sh/projects/js-string-formatter
 
 ## Features
 
-- **`isPositive(number)`:** Returns `true` when the number is greater than `0`.
-- **`isNegative(number)`:** Returns `true` when the number is less than `0`.
-- **`isZero(number)`:** Returns `true` when the number is strictly equal to `0`.
-- **`isEven(number)`:** Returns `true` when the number is even.
-- **`describeNumber(number)`:** Combines the helper functions to return a new object with `positive`, `negative`, `zero`, `even`, and `odd` boolean properties.
+- **`cleanText(text)`:** Removes leading and trailing spaces from a string.
+- **`capitalize(text)`:** Uppercases the first character and lowercases the rest of the string.
+- **`formatDisplayName(firstName, lastName)`:** Reuses the smaller helper functions to clean and capitalize both names and return the full display name.
+- **Reusable Helpers:** Keeps string cleanup and formatting modular instead of repeating logic.
 
 ## Sample Checks
 
 ```js
-console.log(describeNumber(8));
-console.log(describeNumber(-3));
-console.log(describeNumber(0));
-console.log(describeNumber(7));
+console.log(formatDisplayName(' ava', 'STONE '));
+console.log(formatDisplayName('nOAh', ' kim'));
+console.log(formatDisplayName(' mINA ', 'pATEL'));
