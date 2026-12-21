@@ -1,23 +1,31 @@
-# Greeting Builder
+# Temperature Converter
 
-A small JavaScript greeting helper built from reusable string functions to practice functions, conditionals, and string formatting.
+A small JavaScript temperature conversion and formatting utility that keeps math logic separate from display text, giving each helper function one clear responsibility.
 
 ## Project URL
 
-This project is a solution to the [Greeting Builder](https://roadmap.sh/projects/js-greeting-builder) challenge on roadmap.sh.
+This project is a solution to the [Temperature Converter](https://roadmap.sh/projects/js-temperature-converter) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-greeting-builder
+- Project Page: https://roadmap.sh/projects/js-temperature-converter
 
 ## Features
 
-- **`formatName(firstName, lastName)`:** Returns the first and last name combined as a single string.
-- **`getGreeting(timeOfDay)`:** Returns `"Good morning"`, `"Good afternoon"`, or `"Good evening"` based on the time of day.
-- **`createGreeting(firstName, lastName, timeOfDay)`:** Composes the other two helper functions to return the final formatted greeting string.
-- **Pure Return Values:** All functions return strings directly, with `console.log` used only for testing.
+- **`celsiusToFahrenheit(celsius)`:** Converts a Celsius temperature to Fahrenheit and returns the result as a number.
+- **`fahrenheitToCelsius(fahrenheit)`:** Converts a Fahrenheit temperature to Celsius and returns the result as a number.
+- **`formatTemperature(value, unit)`:** Formats a numeric value and unit into display text (for example, `"77 F"` or `"20 C"`).
+- **Separation of Concerns:** Keeps conversion calculations purely numeric and delegates string formatting to its own helper function.
 
 ## Sample Checks
 
 ```js
-console.log(createGreeting('Ava', 'Stone', 'morning'));
-console.log(createGreeting('Noah', 'Kim', 'evening'));
-console.log(createGreeting('Mina', 'Patel', 'afternoon'));
+const fahrenheit = celsiusToFahrenheit(25);
+console.log(formatTemperature(fahrenheit, 'F'));
+
+const celsius = fahrenheitToCelsius(68);
+console.log(formatTemperature(celsius, 'C'));
+
+const freezingFahrenheit = celsiusToFahrenheit(0);
+console.log(formatTemperature(freezingFahrenheit, 'F'));
+
+const freezingCelsius = fahrenheitToCelsius(32);
+console.log(formatTemperature(freezingCelsius, 'C'));
