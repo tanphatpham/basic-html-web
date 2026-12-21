@@ -1,25 +1,23 @@
-# Theme Switcher with CSS Variables
+# Greeting Builder
 
-A pure HTML and CSS theme switcher that changes a preview card's appearance using CSS custom properties (design tokens) and state selectors — with no JavaScript.
+A small JavaScript greeting helper built from reusable string functions to practice functions, conditionals, and string formatting.
 
 ## Project URL
 
-This project is a solution to the [Theme Switcher with CSS Variables](https://roadmap.sh/projects/theme-switcher) challenge on roadmap.sh.
+This project is a solution to the [Greeting Builder](https://roadmap.sh/projects/js-greeting-builder) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/theme-switcher
+- Project Page: https://roadmap.sh/projects/js-greeting-builder
 
 ## Features
 
-- **Design Token Layer:** Defines reusable CSS variables (such as `--color-bg`, `--color-surface`, `--color-text`, `--color-accent`, and `--radius-md`) at `:root`, avoiding hardcoded colors outside the token layer.
-- **Multiple Theme Variants:** Overrides the exact same set of token names for at least three themes (light, dark, and one custom theme) so no token is left undefined when switching.
-- **Pure CSS Switching (No JavaScript):** Uses three radio inputs paired with labels and CSS state selectors (`:has()` or the general sibling combinator) to switch themes dynamically.
-- **Single Preview Card Markup:** Changes the look of one shared preview card (heading, short paragraph, and button) without duplicating the card HTML for each theme.
-- **Accessible Controls:** Keeps the theme switcher controls visible and keyboard accessible.
+- **`formatName(firstName, lastName)`:** Returns the first and last name combined as a single string.
+- **`getGreeting(timeOfDay)`:** Returns `"Good morning"`, `"Good afternoon"`, or `"Good evening"` based on the time of day.
+- **`createGreeting(firstName, lastName, timeOfDay)`:** Composes the other two helper functions to return the final formatted greeting string.
+- **Pure Return Values:** All functions return strings directly, with `console.log` used only for testing.
 
-## Project Structure
+## Sample Checks
 
-```text
-theme-switcher/
-├── index.html
-├── style.css
-└── README.md
+```js
+console.log(createGreeting('Ava', 'Stone', 'morning'));
+console.log(createGreeting('Noah', 'Kim', 'evening'));
+console.log(createGreeting('Mina', 'Patel', 'afternoon'));
