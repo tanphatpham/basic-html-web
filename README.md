@@ -1,24 +1,35 @@
-# Grade Report Generator
+# Task List Utilities
 
-A small JavaScript utility that turns numeric scores into structured grade report objects using reusable helper functions for grading, pass/fail evaluation, and feedback messages.
+A small JavaScript utility module providing immutable helper functions to manage a task list—adding, completing, removing, and counting tasks without mutating the original array.
 
 ## Project URL
 
-This project is a solution to the [Grade Report Generator](https://roadmap.sh/projects/js-grade-report-generator) challenge on roadmap.sh.
+This project is a solution to the [Task List Utilities](https://roadmap.sh/projects/js-task-list-utilities) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-grade-report-generator
+- Project Page: https://roadmap.sh/projects/js-task-list-utilities
 
 ## Features
 
-- **`getLetterGrade(score)`:** Returns `"A"`, `"B"`, `"C"`, `"D"`, or `"F"` based on the numeric score.
-- **`hasPassed(score)`:** Returns `true` when the score is `60` or higher.
-- **`getFeedback(grade)`:** Returns a short feedback message corresponding to the letter grade.
-- **`createGradeReport(name, score)`:** Combines the helper functions to return a single object containing `name`, `score`, `grade`, `passed`, and `feedback`.
+- **`addTask(tasks, title)`:** Returns a new array with a new incomplete task added (assigned the next incremental `id`).
+- **`completeTask(tasks, taskId)`:** Returns a new array where only the matching task has `completed: true`.
+- **`removeTask(tasks, taskId)`:** Returns a new array without the task matching `taskId`.
+- **`countIncompleteTasks(tasks)`:** Returns the number of incomplete tasks in the array.
+- **Immutability:** Leaves the original `tasks` array unchanged after running any helper function.
 
 ## Sample Checks
 
 ```js
-console.log(createGradeReport('Ava', 92));
-console.log(createGradeReport('Noah', 48));
-console.log(createGradeReport('Mina', 75));
-console.log(createGradeReport('Sam', 60));
+const tasks = [
+  { id: 1, title: 'Review variables', completed: true },
+  { id: 2, title: 'Practice functions', completed: false },
+];
+
+const withNewTask = addTask(tasks, 'Build task utilities');
+console.log(withNewTask.map((task) => task.title));
+
+const completed = completeTask(withNewTask, 2);
+console.log(countIncompleteTasks(completed));
+
+console.log(removeTask(completed, 1).map((task) => task.id));
+console.log(tasks.length);
+console.log(countIncompleteTasks(tasks));
