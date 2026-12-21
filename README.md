@@ -1,35 +1,41 @@
-# Product Search and Filter
+# User Profile Formatter
 
-A small JavaScript utility module providing search and filter helper functions for a product list, practicing array methods (`filter`, `find`) and case-insensitive string matching without mutating the original array.
+A small JavaScript utility that transforms nested user data into a cleaner profile summary object using reusable helper functions for formatting display names, locations, contact details, and account status.
 
 ## Project URL
 
-This project is a solution to the [Product Search and Filter](https://roadmap.sh/projects/js-product-search-and-filter) challenge on roadmap.sh.
+This project is a solution to the [User Profile Formatter](https://roadmap.sh/projects/js-user-profile-formatter) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-product-search-and-filter
+- Project Page: https://roadmap.sh/projects/js-user-profile-formatter
 
 ## Features
 
-- **`filterByCategory(products, category)`:** Returns products in the matching category.
-- **`filterByMaxPrice(products, maxPrice)`:** Returns products priced at or below `maxPrice`.
-- **`getInStockProducts(products)`:** Returns products where `inStock` is `true`.
-- **`findProductById(products, productId)`:** Returns the single matching product object, or `undefined` if not found.
-- **`searchProducts(products, searchText)`:** Returns products whose `name` includes `searchText` (case-insensitive).
-- **Immutability:** Leaves the original `products` array unchanged.
+- **`getDisplayName(user)`:** Returns the user's first and last name combined as one string.
+- **`getLocation(user)`:** Returns the formatted location as `"City, Country"`.
+- **`getContactSummary(user)`:** Returns an object containing `email` and `phone` (keeping `phone` as `null` when unavailable).
+- **`isAccountActive(user)`:** Returns `true` when `account.status` is `"active"`.
+- **`createProfileSummary(user)`:** Reuses the helper functions to return a summary object with `displayName`, `location`, `contact`, `active`, and `plan`.
 
 ## Sample Checks
 
 ```js
-const products = [
-  { id: 1, name: 'Notebook', category: 'stationery', price: 10, inStock: true },
-  { id: 2, name: 'Desk Lamp', category: 'home', price: 35, inStock: false },
-  { id: 3, name: 'Pen Set', category: 'stationery', price: 6, inStock: true },
-  { id: 4, name: 'Water Bottle', category: 'fitness', price: 18, inStock: true },
-];
+const user = {
+  id: 42,
+  firstName: 'Ava',
+  lastName: 'Stone',
+  email: 'ava@example.com',
+  phone: null,
+  address: {
+    city: 'London',
+    country: 'UK',
+  },
+  account: {
+    status: 'active',
+    plan: 'pro',
+  },
+};
 
-console.log(filterByCategory(products, 'stationery').map((product) => product.name));
-console.log(filterByMaxPrice(products, 20).map((product) => product.name));
-console.log(findProductById(products, 3));
-console.log(searchProducts(products, 'pen').map((product) => product.name));
-console.log(getInStockProducts(products).map((product) => product.name));
-console.log(findProductById(products, 99));
+console.log(createProfileSummary(user));
+console.log(getDisplayName(user));
+console.log(isAccountActive(user));
+console.log(getContactSummary(user));
