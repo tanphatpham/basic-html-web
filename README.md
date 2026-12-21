@@ -1,31 +1,25 @@
-# Temperature Converter
+# Number Checker
 
-A small JavaScript temperature conversion and formatting utility that keeps math logic separate from display text, giving each helper function one clear responsibility.
+A small JavaScript utility that uses reusable boolean helper functions to inspect a number and return a structured summary object describing its properties.
 
 ## Project URL
 
-This project is a solution to the [Temperature Converter](https://roadmap.sh/projects/js-temperature-converter) challenge on roadmap.sh.
+This project is a solution to the [Number Checker](https://roadmap.sh/projects/js-number-checker) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-temperature-converter
+- Project Page: https://roadmap.sh/projects/js-number-checker
 
 ## Features
 
-- **`celsiusToFahrenheit(celsius)`:** Converts a Celsius temperature to Fahrenheit and returns the result as a number.
-- **`fahrenheitToCelsius(fahrenheit)`:** Converts a Fahrenheit temperature to Celsius and returns the result as a number.
-- **`formatTemperature(value, unit)`:** Formats a numeric value and unit into display text (for example, `"77 F"` or `"20 C"`).
-- **Separation of Concerns:** Keeps conversion calculations purely numeric and delegates string formatting to its own helper function.
+- **`isPositive(number)`:** Returns `true` when the number is greater than `0`.
+- **`isNegative(number)`:** Returns `true` when the number is less than `0`.
+- **`isZero(number)`:** Returns `true` when the number is strictly equal to `0`.
+- **`isEven(number)`:** Returns `true` when the number is even.
+- **`describeNumber(number)`:** Combines the helper functions to return a new object with `positive`, `negative`, `zero`, `even`, and `odd` boolean properties.
 
 ## Sample Checks
 
 ```js
-const fahrenheit = celsiusToFahrenheit(25);
-console.log(formatTemperature(fahrenheit, 'F'));
-
-const celsius = fahrenheitToCelsius(68);
-console.log(formatTemperature(celsius, 'C'));
-
-const freezingFahrenheit = celsiusToFahrenheit(0);
-console.log(formatTemperature(freezingFahrenheit, 'F'));
-
-const freezingCelsius = fahrenheitToCelsius(32);
-console.log(formatTemperature(freezingCelsius, 'C'));
+console.log(describeNumber(8));
+console.log(describeNumber(-3));
+console.log(describeNumber(0));
+console.log(describeNumber(7));
