@@ -1,52 +1,25 @@
-# JSON Response Normalizer
+# Password Rule Checker
 
-A small JavaScript utility that normalizes API-shaped JSON data into a concise list of published article summaries without mutating the original response object.
+A small JavaScript password validator where each validation rule lives in its own helper function and the final validator reports whether the password is valid along with which rules failed.
 
 ## Project URL
 
-This project is a solution to the [JSON Response Normalizer](https://roadmap.sh/projects/js-json-response-normalizer) challenge on roadmap.sh.
+This project is a solution to the [Password Rule Checker](https://roadmap.sh/projects/js-password-rule-checker) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-json-response-normalizer
+- Project Page: https://roadmap.sh/projects/js-password-rule-checker
 
 ## Features
 
-- **`getPublishedArticles(response)`:** Returns only articles where `status` is `"published"`.
-- **`toArticleSummary(article)`:** Returns a simplified object containing `id`, `title`, `authorName`, and `views`.
-- **`normalizeArticles(response)`:** Reuses the helper functions to return summaries for published articles only.
-- **Immutability:** Leaves the original `apiResponse` object unchanged.
+- **`hasMinimumLength(password)`:** Returns `true` when the password has at least 8 characters.
+- **`hasNumber(password)`:** Returns `true` when the password contains at least one numeric character (`0`–`9`).
+- **`hasUppercaseLetter(password)`:** Returns `true` when the password contains at least one uppercase letter (`A`–`Z`).
+- **`getFailedRules(password)`:** Returns an array of missing rule names using `"minimum length"`, `"number"`, and `"uppercase letter"`.
+- **`validatePassword(password)`:** Returns an object containing `valid` (`true` when no rules fail) and `failedRules`.
 
 ## Sample Checks
 
 ```js
-const apiResponse = {
-  data: [
-    {
-      id: 'a1',
-      title: 'Learning JavaScript',
-      status: 'published',
-      author: { name: 'Ava Stone' },
-      stats: { views: 1200 },
-    },
-    {
-      id: 'a2',
-      title: 'Draft Notes',
-      status: 'draft',
-      author: { name: 'Noah Kim' },
-      stats: { views: 50 },
-    },
-    {
-      id: 'a3',
-      title: 'Async Basics',
-      status: 'published',
-      author: { name: 'Mina Patel' },
-      stats: { views: 900 },
-    },
-  ],
-  meta: {
-    total: 3,
-  },
-};
-
-console.log(normalizeArticles(apiResponse));
-console.log(getPublishedArticles(apiResponse).length);
-console.log(toArticleSummary(apiResponse.data[0]));
+console.log(validatePassword('hello'));
+console.log(validatePassword('Hello123'));
+console.log(validatePassword('hello123'));
+console.log(validatePassword('HELLOABC'));
