@@ -1,25 +1,52 @@
-# Password Rule Checker
+# Order Status Helper
 
-A small JavaScript password validator where each validation rule lives in its own helper function and the final validator reports whether the password is valid along with which rules failed.
+A small JavaScript utility that summarizes nested order data for a support dashboard, exposing payment status, shipping status, total item count, delivery message, and whether the order needs attention.
 
 ## Project URL
 
-This project is a solution to the [Password Rule Checker](https://roadmap.sh/projects/js-password-rule-checker) challenge on roadmap.sh.
+This project is a solution to the [Order Status Helper](https://roadmap.sh/projects/js-order-status-helper) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-password-rule-checker
+- Project Page: https://roadmap.sh/projects/js-order-status-helper
 
 ## Features
 
-- **`hasMinimumLength(password)`:** Returns `true` when the password has at least 8 characters.
-- **`hasNumber(password)`:** Returns `true` when the password contains at least one numeric character (`0`–`9`).
-- **`hasUppercaseLetter(password)`:** Returns `true` when the password contains at least one uppercase letter (`A`–`Z`).
-- **`getFailedRules(password)`:** Returns an array of missing rule names using `"minimum length"`, `"number"`, and `"uppercase letter"`.
-- **`validatePassword(password)`:** Returns an object containing `valid` (`true` when no rules fail) and `failedRules`.
+- **`isPaid(order)`:** Returns `true` when `payment.status` is `"paid"`.
+- **`hasShipped(order)`:** Returns `true` when `shipping.status` is `"shipped"`.
+- **`getDeliveryMessage(order)`:** Returns a shipping status message including `estimatedDelivery` when the order has shipped (or `"Order has not shipped yet."` otherwise).
+- **`needsAttention(order)`:** Returns `true` when the order is unpaid or has not shipped.
+- **`createOrderSummary(order)`:** Reuses the helper functions and sums item quantities (rather than counting item rows) to return an object with `id`, `customerName`, `paid`, `shipped`, `itemCount`, `deliveryMessage`, and `needsAttention`.
 
 ## Sample Checks
 
 ```js
-console.log(validatePassword('hello'));
-console.log(validatePassword('Hello123'));
-console.log(validatePassword('hello123'));
-console.log(validatePassword('HELLOABC'));
+const order = {
+  id: 'ORD-1001',
+  customer: {
+    name: 'Ava Stone',
+    email: 'ava@example.com',
+  },
+  payment: {
+    status: 'paid',
+  },
+  shipping: {
+    status: 'shipped',
+    estimatedDelivery: '2026-06-18',
+  },
+  items: [
+    { name: 'Notebook', quantity: 2 },
+    { name: 'Pen Set', quantity: 1 },
+  ],
+};
+
+console.log(createOrderSummary(order));
+console.log(isPaid(order));
+console.log(hasShipped(order));
+
+const pendingOrder = {
+  ...order,
+  payment: { status: 'unpaid' },
+  shipping: { status: 'processing', estimatedDelivery: '2026-06-18' },
+};
+
+console.log(needsAttention(pendingOrder));
+console.log(getDeliveryMessage(pendingOrder));
