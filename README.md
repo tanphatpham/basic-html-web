@@ -1,41 +1,52 @@
-# Quiz Score Calculator
+# JSON Response Normalizer
 
-A small JavaScript utility that scores quiz answers by matching each question with the user's answer and returning a summary object containing the correct count, total questions, percentage score, and a result message.
+A small JavaScript utility that normalizes API-shaped JSON data into a concise list of published article summaries without mutating the original response object.
 
 ## Project URL
 
-This project is a solution to the [Quiz Score Calculator](https://roadmap.sh/projects/js-quiz-score-calculator) challenge on roadmap.sh.
+This project is a solution to the [JSON Response Normalizer](https://roadmap.sh/projects/js-json-response-normalizer) challenge on roadmap.sh.
 
-- Project Page: https://roadmap.sh/projects/js-quiz-score-calculator
+- Project Page: https://roadmap.sh/projects/js-json-response-normalizer
 
 ## Features
 
-- **`isAnswerCorrect(question, userAnswer)`:** Returns `true` when the user's answer matches the question's `correctAnswer`, and `false` if the answer is missing or incorrect.
-- **`countCorrectAnswers(questions, userAnswers)`:** Matches each question with its corresponding user answer and returns the total number of correct answers.
-- **`calculatePercentage(correctCount, totalQuestions)`:** Returns the percentage score (returning `0` when `totalQuestions` is `0`).
-- **`getResultMessage(percentage)`:** Returns a short result message based on the percentage score.
-- **`createQuizResult(questions, userAnswers)`:** Reuses the helper functions to return an object with `correctCount`, `totalQuestions`, `percentage`, and `message`.
+- **`getPublishedArticles(response)`:** Returns only articles where `status` is `"published"`.
+- **`toArticleSummary(article)`:** Returns a simplified object containing `id`, `title`, `authorName`, and `views`.
+- **`normalizeArticles(response)`:** Reuses the helper functions to return summaries for published articles only.
+- **Immutability:** Leaves the original `apiResponse` object unchanged.
 
 ## Sample Checks
 
 ```js
-const questions = [
-  { id: 1, correctAnswer: 'B' },
-  { id: 2, correctAnswer: 'A' },
-  { id: 3, correctAnswer: 'D' },
-  { id: 4, correctAnswer: 'C' },
-];
+const apiResponse = {
+  data: [
+    {
+      id: 'a1',
+      title: 'Learning JavaScript',
+      status: 'published',
+      author: { name: 'Ava Stone' },
+      stats: { views: 1200 },
+    },
+    {
+      id: 'a2',
+      title: 'Draft Notes',
+      status: 'draft',
+      author: { name: 'Noah Kim' },
+      stats: { views: 50 },
+    },
+    {
+      id: 'a3',
+      title: 'Async Basics',
+      status: 'published',
+      author: { name: 'Mina Patel' },
+      stats: { views: 900 },
+    },
+  ],
+  meta: {
+    total: 3,
+  },
+};
 
-const userAnswers = [
-  { questionId: 1, answer: 'B' },
-  { questionId: 2, answer: 'C' },
-  { questionId: 3, answer: 'D' },
-  { questionId: 4, answer: 'C' },
-];
-
-console.log(createQuizResult(questions, userAnswers));
-console.log(countCorrectAnswers(questions, userAnswers));
-console.log(calculatePercentage(3, questions.length));
-
-const partialAnswers = [{ questionId: 1, answer: 'B' }];
-console.log(createQuizResult(questions, partialAnswers));
+console.log(normalizeArticles(apiResponse));
+console.log(getPublishedArticles(apiResponse).length);
+console.log(toArticleSummary(apiResponse.data[0]));
